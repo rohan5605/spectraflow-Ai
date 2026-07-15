@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SpectraFlow AI - FIFA World Cup 2026 Operations Command</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="config.js"></script>
+</head>
+<body class="dark-theme">
+    <header class="app-header">
+        <div class="header-logo">
+            <div class="logo-icon"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></div>
+            <div class="logo-text">
+                <h1>SPECTRAFLOW <span class="accent-text">AI</span></h1>
+                <p class="subtitle">FIFA WORLD CUP 2026 - VENUE OPERATIONAL INTELLIGENCE</p>
+            </div>
+        </div>
+        <div class="match-info-badge">
+            <span class="live-pulse"></span>
+            <div class="match-details">
+                <span class="match-teams">CANADA vs SPAIN</span>
+                <span class="match-meta">BC Place (Vancouver) • Egress Phase</span>
+            </div>
+        </div>
+        <div class="system-status-container">
+            <div class="status-indicator online"></div>
+            <div class="status-text">
+                <span class="status-label">SYSTEM ONLINE</span>
+                <span id="header-time" class="status-time">20:00:00 UTC</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="main-layout">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <nav class="nav-menu" role="tablist" aria-label="Main dashboard sections">
+                <button class="nav-item active" onclick="switchTab('command')" role="tab" aria-selected="true" aria-controls="tab-command" id="navtab-command">
+                    <i class="fa-solid fa-chart-line" aria-hidden="true"></i>
+                    <span>SpectraCommand</span>
+                </button>
+                <button class="nav-item" onclick="switchTab('volunteer')" role="tab" aria-selected="false" aria-controls="tab-volunteer" id="navtab-volunteer">
+                    <i class="fa-solid fa-hands-helping" aria-hidden="true"></i>
+                    <span>Volunteer Hub</span>
+                </button>
+                <button class="nav-item" onclick="switchTab('rag')" role="tab" aria-selected="false" aria-controls="tab-rag" id="navtab-rag">
+                    <i class="fa-solid fa-book-open" aria-hidden="true"></i>
+                    <span>SOP Knowledge (RAG)</span>
+                </button>
+                <button class="nav-item" onclick="switchTab('intel')" role="tab" aria-selected="false" aria-controls="tab-intel" id="navtab-intel">
+                    <i class="fa-solid fa-brain" aria-hidden="true"></i>
+                    <span>Operational Intelligence</span>
+                </button>
+                <button class="nav-item" onclick="switchTab('sim')" role="tab" aria-selected="false" aria-controls="tab-sim" id="navtab-sim">
+                    <i class="fa-solid fa-sliders" aria-hidden="true"></i>
+                    <span>Simulator Controls</span>
+                </button>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="sustainability-badge">
+                    <i class="fa-solid fa-leaf green-icon" aria-hidden="true"></i>
+                    <div class="eco-info">
+                        <span class="eco-label">Eco-Score</span>
+                        <span class="eco-value">94% A+</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Dynamic Content Area -->
+        <main class="content-viewport">
+            
+            <!-- TAB 1: SpectraCommand -->
+            <section id="tab-command" class="tab-pane active" role="tabpanel" aria-labelledby="navtab-command">
+                <div class="dashboard-grid">
+                    
+                    <!-- Left Column: Map and CCTV Feed -->
+                    <div class="grid-col-8">
+                        <!-- Dynamic Spatial Map -->
+                        <div class="card glass-card map-card">
+                            <div class="card-header">
+                                <div class="title-with-icon">
+                                    <i class="fa-solid fa-map-location-dot accent-icon" aria-hidden="true"></i>
+                                    <h3>Stadium Spatial Telemetry Map</h3>
+                                </div>
+                                <span class="badge badge-primary">Dynamic Flow Map</span>
+                            </div>
+                            <div class="card-body map-container">
+                                <!-- SVG Map: tiered stadium bowl, real pitch markings, live-data-driven gate status -->
+                                <svg id="stadium-svg" viewBox="0 0 800 500" class="stadium-map" role="img" aria-label="Stadium spatial telemetry map showing gate status">
+                                    <defs>
+                                        <radialGradient id="bowlGradient" cx="50%" cy="50%" r="70%">
+                                            <stop offset="0%" stop-color="#0d2230" stop-opacity="0.4" />
+                                            <stop offset="100%" stop-color="#050a10" stop-opacity="0.9" />
+                                        </radialGradient>
+                                        <linearGradient id="flowGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                                            <stop offset="0%" stop-color="#00F0FF" stop-opacity="0.9" />
+                                            <stop offset="100%" stop-color="#00F0FF" stop-opacity="0.1" />
+                                        </linearGradient>
+                                        <marker id="flowArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                            <path d="M0,0 L10,5 L0,10 z" fill="#00F0FF" />
+                                        </marker>
+                                    </defs>
+
+                                    <!-- Tiered stadium bowl (outer seating rings, decreasing opacity outward) -->
+                                    <ellipse cx="400" cy="250" rx="380" ry="235" class="bowl-ring bowl-ring-3" />
+                                    <ellipse cx="400" cy="250" rx="345" ry="212" class="bowl-ring bowl-ring-2" />
+                                    <ellipse cx="400" cy="250" rx="310" ry="190" class="bowl-ring bowl-ring-1" fill="url(#bowlGradient)" />
+                                    <ellipse cx="400" cy="250" rx="240" ry="148" class="stadium-concourse" />
+
+                                    <!-- Pitch with real FIFA-style markings -->
+                                    <g class="pitch-group">
+                                        <rect x="260" y="160" width="280" height="180" rx="4" class="stadium-pitch" />
+                                        <line x1="400" y1="160" x2="400" y2="340" class="pitch-line" />
+                                        <circle cx="400" cy="250" r="34" class="pitch-line-circle" />
+                                        <circle cx="400" cy="250" r="2.5" class="pitch-spot" />
+                                        <rect x="260" y="205" width="42" height="90" class="pitch-line-box" />
+                                        <rect x="498" y="205" width="42" height="90" class="pitch-line-box" />
+                                        <circle cx="288" cy="250" r="1.8" class="pitch-spot" />
+                                        <circle cx="512" cy="250" r="1.8" class="pitch-spot" />
+                                        <path d="M 260,160 A 10,10 0 0 1 270,170" class="pitch-line" />
+                                        <path d="M 540,160 A 10,10 0 0 0 530,170" class="pitch-line" />
+                                        <path d="M 260,340 A 10,10 0 0 0 270,330" class="pitch-line" />
+                                        <path d="M 540,340 A 10,10 0 0 1 530,330" class="pitch-line" />
+                                    </g>
+
+                                    <!-- Live egress flow lines, center -> each gate -->
+                                    <path id="flow-gate-north" d="M 400,250 L 400,52" class="flow-line" marker-end="url(#flowArrow)" />
+                                    <path id="flow-gate-east" d="M 400,250 L 735,250" class="flow-line" marker-end="url(#flowArrow)" />
+                                    <path id="flow-gate-south" d="M 400,250 L 400,448" class="flow-line" marker-end="url(#flowArrow)" />
+                                    <path id="flow-gate-west" d="M 400,250 L 65,250" class="flow-line" marker-end="url(#flowArrow)" />
+
+                                    <!-- Gates: pulse ring + node + pill label, color driven live by telemetry -->
+                                    <g class="map-gate" id="gate-north" data-gate-match="Gate A" transform="translate(400, 32)">
+                                        <circle r="16" class="gate-pulse-ring" />
+                                        <circle r="12" class="gate-node" />
+                                        <text y="4" class="gate-node-icon" aria-hidden="true">A</text>
+                                        <rect x="-32" y="20" width="64" height="18" rx="9" class="gate-label-pill" />
+                                        <text y="33" class="gate-label">Gate A</text>
+                                    </g>
+                                    <g class="map-gate" id="gate-east" data-gate-match="Gate B" transform="translate(745, 250)">
+                                        <circle r="16" class="gate-pulse-ring" />
+                                        <circle r="12" class="gate-node" />
+                                        <text y="4" class="gate-node-icon" aria-hidden="true">B</text>
+                                        <rect x="-32" y="-38" width="64" height="18" rx="9" class="gate-label-pill" />
+                                        <text y="-25" class="gate-label">Gate B</text>
+                                    </g>
+                                    <g class="map-gate" id="gate-south" data-gate-match="Gate C" transform="translate(400, 468)">
+                                        <circle r="16" class="gate-pulse-ring" />
+                                        <circle r="12" class="gate-node" />
+                                        <text y="4" class="gate-node-icon" aria-hidden="true">C</text>
+                                        <rect x="-32" y="-38" width="64" height="18" rx="9" class="gate-label-pill" />
+                                        <text y="-25" class="gate-label">Gate C</text>
+                                    </g>
+                                    <g class="map-gate" id="gate-west" data-gate-match="Gate D" transform="translate(55, 250)">
+                                        <circle r="16" class="gate-pulse-ring" />
+                                        <circle r="12" class="gate-node" />
+                                        <text y="4" class="gate-node-icon" aria-hidden="true">D</text>
+                                        <rect x="-32" y="20" width="64" height="18" rx="9" class="gate-label-pill" />
+                                        <text y="33" class="gate-label">Gate D</text>
+                                    </g>
+
+                                    <!-- Command-center reference point at pitch center -->
+                                    <circle cx="400" cy="250" r="3" class="center-hub" />
+
+                                    <!-- Incidents Group (populated live by app.js) -->
+                                    <g id="map-incidents"></g>
+                                </svg>
+                                <div class="map-legend">
+                                    <span class="legend-item"><span class="dot normal"></span> Normal</span>
+                                    <span class="legend-item"><span class="dot warning"></span> Moderate Crowd</span>
+                                    <span class="legend-item"><span class="dot danger"></span> Bottleneck / Incident</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- CCTV Intelligent Video Analytics (IVA) -->
+                        <div class="card glass-card cctv-card">
+                            <div class="card-header">
+                                <div class="title-with-icon">
+                                    <i class="fa-solid fa-video accent-icon" aria-hidden="true"></i>
+                                    <h3>CCTV Live AI Analyzer Feed</h3>
+                                </div>
+                                <div class="cctv-selector">
+                                    <select id="camera-select" onchange="changeCamera()">
+                                        <option value="cam-42">Camera 42 - Gate B Staircase</option>
+                                        <option value="cam-15">Camera 15 - North Plaza Ingress</option>
+                                        <option value="cam-08">Camera 08 - Sector D Concourse</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="card-body camera-panel">
+                                <div class="video-container">
+                                    <!-- Canvas/Div mock representing CCTV overlay bounding boxes -->
+                                    <div class="video-overlay" id="cctv-video-mock">
+                                        <div class="ai-bounding-box alert-box" style="top: 25%; left: 35%; width: 40%; height: 50%;">
+                                            <span class="box-label">OBSTRUCTION DETECTED (FALLEN BARRICADE)</span>
+                                        </div>
+                                        <div class="ai-bounding-box density-box" style="top: 10%; left: 10%; width: 80%; height: 80%;">
+                                            <span class="box-label">CRITICAL DENSITY (4.8 People/m²)</span>
+                                        </div>
+                                        <span class="cam-watermark">CAM 42 - GATE B EAST WALKWAY - LIVE FEED</span>
+                                    </div>
+                                </div>
+                                <div class="video-analysis-metadata">
+                                    <h4>Multimodal Vision Insights:</h4>
+                                    <p id="cctv-insights">Gemini Vision detects a fallen physical barrier obstructing egress flow down the main stairs. Visual queue processing estimates queue count: ~280 individuals. Wait time is increasing by +1.5 min every 60s.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Incidents Alert & Dispatch Control -->
+                    <div class="grid-col-4">
+                        <!-- Live Telemetry Card -->
+                        <div class="card glass-card telemetry-card">
+                            <div class="card-header">
+                                <h3>Gate Status Dashboard</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="telemetry-list" id="telemetry-container">
+                                    <!-- Dynamically filled -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Alerts and Agent Dispatch Command Panel -->
+                        <div class="card glass-card dispatch-card">
+                            <div class="card-header">
+                                <div class="title-with-icon">
+                                    <i class="fa-solid fa-triangle-exclamation pulse-red" aria-hidden="true"></i>
+                                    <h3>GenAI Incident & Dispatch Desk</h3>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div id="active-incident-details" class="active-incident-details">
+                                    <!-- Dynamically filled with selected alert details and agent recommendations -->
+                                    <div class="empty-state">
+                                        <p>Select an incident from the alerts queue below to review AI-generated mitigation strategies.</p>
+                                    </div>
+                                </div>
+                                <hr class="divider">
+                                <h4>Operational Alerts Queue</h4>
+                                <div class="alerts-queue" id="alerts-queue-container">
+                                    <!-- Dynamically filled alerts -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 2: Volunteer Hub -->
+            <section id="tab-volunteer" class="tab-pane" role="tabpanel" aria-labelledby="navtab-volunteer">
+                <div class="volunteer-layout">
+                    <div class="v-grid-left">
+                        <!-- Multilingual Speech Assistant -->
+                        <div class="card glass-card speech-card">
+                            <div class="card-header">
+                                <div class="title-with-icon">
+                                    <i class="fa-solid fa-microphone-lines accent-icon" aria-hidden="true"></i>
+                                    <h3>Multilingual Speech Assistant</h3>
+                                </div>
+                                <span class="badge badge-accent">Speech-to-Speech Translation</span>
+                            </div>
+                            <div class="card-body">
+                                <p class="section-intro">Simulate real-time voice-to-voice communication between a stadium volunteer and an international fan.</p>
+                                
+                                <div class="translation-controls">
+                                    <div class="lang-selector">
+                                        <label for="fan-lang">Fan Speaks:</label>
+                                        <select id="fan-lang">
+                                            <option value="es">Español (Spanish)</option>
+                                            <option value="pt">Português (Portuguese)</option>
+                                            <option value="fr">Français (French)</option>
+                                            <option value="de">Deutsch (German)</option>
+                                        </select>
+                                    </div>
+                                    <div class="lang-selector">
+                                        <label for="volunteer-lang">Volunteer Speaks:</label>
+                                        <select id="volunteer-lang" disabled>
+                                            <option value="en">English (US/UK)</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="voice-simulator-box">
+                                    <div class="preset-phrases">
+                                        <h5>Select a simulated fan statement:</h5>
+                                        <button class="phrase-btn" onclick="simulateSpeechInput('How do I get to the transit center?')">
+                                            "How do I get to the transit center?"
+                                        </button>
+                                        <button class="phrase-btn" onclick="simulateSpeechInput('Please help me, I cannot find my seat.')">
+                                            "Please help me, I cannot find my seat."
+                                        </button>
+                                        <button class="phrase-btn" onclick="simulateSpeechInput('Where is the nearest medical first aid booth? I feel extremely dizzy.')">
+                                            "Where is the nearest medical booth? I feel dizzy."
+                                        </button>
+                                    </div>
+                                    <div class="voice-output-area">
+                                        <div class="speech-bubble fan-bubble">
+                                            <span class="bubble-tag">Fan Input</span>
+                                            <p id="fan-transcription">Select a preset above to simulate voice recognition...</p>
+                                        </div>
+                                        <div class="speech-bubble volunteer-bubble">
+                                            <span class="bubble-tag">AI Translated Assistant Response</span>
+                                            <p id="translated-response">Waiting for voice input...</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Ticket Assignment and Navigation -->
+                        <div class="card glass-card task-card">
+                            <div class="card-header">
+                                <div class="title-with-icon">
+                                    <i class="fa-solid fa-clipboard-list accent-icon" aria-hidden="true"></i>
+                                    <h3>Volunteer Incident Dispatch Tasks</h3>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div id="volunteer-tasks-container">
+                                    <!-- Dynamic tasks lists assigned to volunteers -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="v-grid-right">
+                        <!-- GenAI Wayfinding / Navigation -->
+                        <div class="card glass-card">
+                            <div class="card-header">
+                                <div class="title-with-icon">
+                                    <i class="fa-solid fa-map-location-dot accent-icon" aria-hidden="true"></i>
+                                    <h3>Fan Wayfinding Assistant</h3>
+                                </div>
+                                <span class="badge badge-primary">GenAI Navigation</span>
+                            </div>
+                            <div class="card-body">
+                                <p class="section-intro">Ask in plain language — the AI matches it to a stadium location and gives walking directions.</p>
+                                <div class="form-row">
+                                    <label for="nav-destination-input" class="sr-only">Destination</label>
+                                    <input type="text" id="nav-destination-input" placeholder="e.g. 'nearest restroom', 'Gate C', 'medical help'" aria-label="Enter your destination" onkeypress="if(event.key==='Enter') submitNavigation()">
+                                    <button class="btn btn-primary" onclick="submitNavigation()">
+                                        <i class="fa-solid fa-route" aria-hidden="true"></i> Go
+                                    </button>
+                                </div>
+                                <div id="nav-result-container" aria-live="polite"></div>
+                                <svg id="nav-mini-map" viewBox="0 0 100 100" style="width:100%; max-width:260px; display:block; margin:12px auto 0; background:rgba(255,255,255,0.03); border-radius:8px;"></svg>
+                            </div>
+                        </div>
+
+                        <!-- RAG Info Assist -->
+                        <div class="card glass-card info-assist-card">
+                            <div class="card-header">
+                                <div class="title-with-icon">
+                                    <i class="fa-solid fa-brain accent-icon" aria-hidden="true"></i>
+                                    <h3>Volunteer Copilot (RAG)</h3>
+                                </div>
+                            </div>
+                            <div class="card-body chat-body">
+                                <div class="chat-container" id="volunteer-chat-box" aria-live="polite" role="log">
+                                    <div class="chat-message agent">
+                                        <p>Hello! I am your AI Copilot. I have access to the complete <strong>FIFA Stadium operations manuals, medical emergency SOPs, transit schedules, and accessibility routes</strong>. Ask me anything operational.</p>
+                                    </div>
+                                </div>
+                                <div class="chat-input-wrapper">
+                                    <label for="volunteer-chat-input" class="sr-only">Ask the Volunteer Copilot</label>
+                                    <input type="text" id="volunteer-chat-input" placeholder="Ask about egress rules, shuttles, sustainability guidelines..." aria-label="Ask the Volunteer Copilot a question" onkeypress="handleChatPress(event)">
+                                    <button class="send-btn" onclick="sendChatQuery()" aria-label="Send message"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 3: SOP Knowledge (RAG) -->
+            <section id="tab-rag" class="tab-pane" role="tabpanel" aria-labelledby="navtab-rag">
+                <div class="rag-full-layout">
+                    <div class="card glass-card">
+                        <div class="card-header">
+                            <div class="title-with-icon">
+                                <i class="fa-solid fa-folder-open accent-icon" aria-hidden="true"></i>
+                                <h3>Retrieval-Augmented Generation Document Hub</h3>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <p class="section-intro">Inspect the vector-indexed reference manuals currently uploaded into the stadium's LLM context database. These documents allow SpectraFlow AI to formulate legal, compliant, and highly specific mitigation steps.</p>
+                            
+                            <div class="document-list-grid">
+                                <div class="doc-file-card">
+                                    <i class="fa-regular fa-file-pdf pdf-icon" aria-hidden="true"></i>
+                                    <div class="doc-meta">
+                                        <h4>fifa_stadium_operations_guidelines.pdf</h4>
+                                        <p>Rules on gate egress rates, queue monitoring bounds, emergency protocols, and crowd threshold limits.</p>
+                                    </div>
+                                </div>
+                                <div class="doc-file-card">
+                                    <i class="fa-regular fa-file-pdf pdf-icon" aria-hidden="true"></i>
+                                    <div class="doc-meta">
+                                        <h4>vancouver_transit_schedule_2026.pdf</h4>
+                                        <p>Shuttle loop timings, subway operations scaling policies, bus capacity, and rideshare zone details.</p>
+                                    </div>
+                                </div>
+                                <div class="doc-file-card">
+                                    <i class="fa-regular fa-file-pdf pdf-icon" aria-hidden="true"></i>
+                                    <div class="doc-meta">
+                                        <h4>medical_first_aid_standard_ops.pdf</h4>
+                                        <p>SOPs for dehydration, heat stroke, fractures, heart conditions, crowd compression injuries, and triage zones.</p>
+                                    </div>
+                                </div>
+                                <div class="doc-file-card">
+                                    <i class="fa-regular fa-file-pdf pdf-icon" aria-hidden="true"></i>
+                                    <div class="doc-meta">
+                                        <h4>stadium_sustainability_handbook.pdf</h4>
+                                        <p>Waste management protocols, organic compost sorting criteria, and solar grid balancing directives.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <hr class="divider">
+
+                            <div class="rag-tester">
+                                <h3>Direct Vector Query Sandbox</h3>
+                                <div class="rag-tester-inputs">
+                                    <label for="rag-sandbox-input" class="sr-only">SOP query</label>
+                                <input type="text" id="rag-sandbox-input" placeholder="e.g., What are the rules for managing crowd compression at security checkpoints?" aria-label="Enter a stadium operations question">
+                                    <button class="btn btn-primary" onclick="executeRagSandbox()">Run Semantic Retrieval</button>
+                                </div>
+                                <div class="rag-sandbox-output" id="rag-sandbox-output-box" aria-live="polite">
+                                    <span class="muted-text">Results will render here...</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 4: Operational Intelligence -->
+            <section id="tab-intel" class="tab-pane" role="tabpanel" aria-labelledby="navtab-intel">
+                <div class="dashboard-grid">
+                    <div class="grid-col-8">
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="title-with-icon">
+                                    <i class="fa-solid fa-camera accent-icon" aria-hidden="true"></i>
+                                    <h3>CCTV Vision Analysis <span class="badge badge-primary">Gemini Vision</span></h3>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <p class="muted-text" style="margin-bottom:10px;">Upload a stadium camera frame — Gemini Vision will detect crowd density, hazards, or unattended items, and auto-create an incident if risk is elevated.</p>
+                                <div class="form-row">
+                                    <label for="vision-file-input" class="sr-only">Upload camera frame image</label>
+                                    <input type="file" id="vision-file-input" accept="image/*" aria-label="Upload a stadium camera frame for AI analysis">
+                                    <button class="btn btn-primary" onclick="submitVisionAnalysis()">
+                                        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Analyze Frame
+                                    </button>
+                                </div>
+                                <div id="vision-result-container" aria-live="polite"></div>
+                                <div class="telemetry-list" id="vision-history-container"></div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="title-with-icon">
+                                    <i class="fa-solid fa-chart-line accent-icon" aria-hidden="true"></i>
+                                    <h3>Predictive Crowd Forecast <span class="badge badge-primary">Vertex AI Forecasting</span></h3>
+                                </div>
+                                <button class="btn btn-sm btn-primary" onclick="fetchCrowdPrediction()">
+                                    <i class="fa-solid fa-rotate" aria-hidden="true"></i> Refresh (+30 min)
+                                </button>
+                            </div>
+                            <div class="card-body">
+                                <p class="ai-narrative" id="crowd-forecast-narrative">Loading forecast narrative...</p>
+                                <div class="telemetry-list" id="crowd-forecast-container"></div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="title-with-icon">
+                                    <i class="fa-solid fa-bus accent-icon" aria-hidden="true"></i>
+                                    <h3>Transit &amp; Shuttle Optimization</h3>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="telemetry-list" id="transit-optimize-container"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid-col-4">
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="title-with-icon">
+                                    <i class="fa-solid fa-leaf accent-icon" aria-hidden="true"></i>
+                                    <h3>Sustainability: Waste Bins</h3>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="telemetry-list" id="sustainability-bins-container"></div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="title-with-icon">
+                                    <i class="fa-solid fa-wheelchair accent-icon" aria-hidden="true"></i>
+                                    <h3>Accessibility Requests</h3>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="form-row">
+                                    <label for="accessibility-type" class="sr-only">Accessibility request type</label>
+                                    <select id="accessibility-type" aria-label="Select accessibility request type">
+                                        <option value="WHEELCHAIR">Wheelchair Escort</option>
+                                        <option value="SIGN_LANGUAGE">Sign Language Interpreter</option>
+                                        <option value="SENSORY_FRIENDLY">Sensory-Friendly Routing</option>
+                                        <option value="VISUAL_AID">Visual Aid Assistance</option>
+                                    </select>
+                                    <label for="accessibility-location" class="sr-only">Location</label>
+                                    <input type="text" id="accessibility-location" placeholder="Location (e.g. Gate C Plaza)" aria-label="Enter your current location">
+                                    <button class="btn btn-primary" onclick="submitAccessibilityRequest()">
+                                        <i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Request
+                                    </button>
+                                </div>
+                                <div class="telemetry-list" id="accessibility-requests-container"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 5: Simulator Controls -->
+            <section id="tab-sim" class="tab-pane" role="tabpanel" aria-labelledby="navtab-sim">
+                <div class="simulator-layout">
+                    <div class="card glass-card">
+                        <div class="card-header">
+                            <div class="title-with-icon">
+                                <i class="fa-solid fa-gamepad accent-icon" aria-hidden="true"></i>
+                                <h3>Stadium Operations Incident Simulator</h3>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <p class="section-intro">Simulate sudden stadium events to test the autonomous incident routing capabilities of the AI Agents and display real-time console updates.</p>
+
+                            <div class="sim-actions-grid">
+                                <button class="btn btn-danger" onclick="injectSimIncident('crowd_egress_rush')">
+                                    <i class="fa-solid fa-users" aria-hidden="true"></i> Trigger Crowd Congestion (Gate B)
+                                </button>
+                                <button class="btn btn-warning" onclick="injectSimIncident('medical_collapse')">
+                                    <i class="fa-solid fa-heart-pulse" aria-hidden="true"></i> Trigger Fan Heat Collapse (Concourse D)
+                                </button>
+                                <button class="btn btn-warning" onclick="injectSimIncident('suspicious_backpack')">
+                                    <i class="fa-solid fa-suitcase" aria-hidden="true"></i> Trigger Suspicious Package (Gate A Outer Plaza)
+                                </button>
+                                <button class="btn btn-primary" onclick="injectSimIncident('waste_overflow')">
+                                    <i class="fa-solid fa-trash-can" aria-hidden="true"></i> Trigger Waste Overflow (Food Court West)
+                                </button>
+                            </div>
+
+                            <div class="console-box">
+                                <h4>Agent Console Logs (Real-time telemetry streams)</h4>
+                                <div class="console-output" id="console-logs">
+                                    [SYSTEM] System initialized. Waiting for simulation triggers...<br>
+                                    [AI_AGENT] Scanning video telemetry feeds for BC Place Stadium...<br>
+                                    [AI_AGENT] Average gate flow rates within nominal levels. Average wait: 4.2 min.<br>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Script imports -->
+    <script src="app.js"></script>
+</body>
+</html>

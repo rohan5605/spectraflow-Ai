@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    environment:
+      - PORT=8000
+      - ENVIRONMENT=development
+      # Option A (host-agnostic): set GEMINI_API_KEY for LIVE mode anywhere.
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      # Option B (GCP-native): set these + mount ADC below for LIVE mode via Vertex AI.
+      - GCP_PROJECT_ID=${GCP_PROJECT_ID:-}
+      - GCP_LOCATION=${GCP_LOCATION:-us-central1}
+      - GEMINI_MODEL=${GEMINI_MODEL:-gemini-2.0-flash-001}
+      - CORS_ORIGINS=*
+    volumes:
+      - ./backend:/app
+      # Mount local Application Default Credentials so Vertex AI mode works locally too
+      - ${HOME}/.config/gcloud:/root/.config/gcloud:ro
+
+  frontend:
+    image: nginx:alpine
+    ports:
+      - "80:80"
+    volumes:
+      - ./frontend:/usr/share/nginx/html
+    depends_on:
+      - backend

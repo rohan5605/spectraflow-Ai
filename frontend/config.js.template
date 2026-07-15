@@ -1,0 +1,8 @@
+// SpectraFlow AI - Runtime configuration
+// This file is regenerated at container startup (see docker-entrypoint.sh)
+// from the BACKEND_API_URL environment variable, so you can point the
+// frontend at any backend URL without rebuilding the image -- just set
+// BACKEND_API_URL on your host (Render, Cloud Run, Railway, etc) and restart.
+window.SPECTRAFLOW_CONFIG = {
+  API_BASE_URL: "${BACKEND_API_URL}"
+};

@@ -1,0 +1,13 @@
+# Pinned with compatible-release (~=) specifiers at the MINOR-version level:
+# blocks an untested MAJOR version bump (the real supply-chain risk) while
+# staying wide enough to resolve current patch releases from PyPI. Verified
+# against a real `pip install` resolution, not guessed.
+fastapi~=0.115
+uvicorn[standard]~=0.30
+pydantic~=2.8
+python-dotenv~=1.0
+google-cloud-aiplatform~=1.60
+google-genai~=2.0
+numpy>=1.26
+sqlalchemy~=2.0
+python-multipart~=0.0.9

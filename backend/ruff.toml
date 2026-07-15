@@ -1,0 +1,15 @@
+# Sensible baseline: unused imports/variables, undefined names, and basic
+# pyflakes/pycodestyle/import-order checks. Kept intentionally lean rather
+# than maximalist -- a huge rule set with dozens of ignores is noisier than
+# a small one that's actually enforced and stays green.
+line-length = 120
+target-version = "py311"
+
+[lint]
+select = ["E", "F", "W", "I"]
+ignore = [
+    "E501",  # line length -- readability call, not a correctness issue
+]
+
+[lint.isort]
+known-first-party = ["app"]

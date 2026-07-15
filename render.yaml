@@ -1,0 +1,35 @@
+# Render Blueprint for SpectraFlow AI
+# Deploy: push this repo to GitHub, then in Render dashboard choose
+# "New +" -> "Blueprint" and point it at the repo. Render reads this file
+# and provisions both services automatically.
+#
+# After deploy, set GEMINI_API_KEY (get one free at https://aistudio.google.com/apikey)
+# on the backend service's Environment tab to switch it from SIMULATION to LIVE mode.
+# Then update FRONTEND's SPECTRAFLOW_API_BASE_URL env var if you change the backend URL.
+
+services:
+  - type: web
+    name: spectraflow-backend
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    plan: free
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: GEMINI_API_KEY
+        sync: false          # set manually in the Render dashboard (secret)
+      - key: GEMINI_MODEL
+        value: gemini-2.0-flash-001
+      - key: EMBEDDING_MODEL
+        value: text-embedding-004
+      - key: CORS_ORIGINS
+        value: "*"           # tighten to your frontend's Render URL after first deploy
+    healthCheckPath: /healthz
+
+  - type: web
+    name: spectraflow-frontend
+    runtime: docker
+    dockerfilePath: ./frontend/Dockerfile
+    dockerContext: ./frontend
+    plan: free
